@@ -2,14 +2,24 @@
 
 #include <iostream>
 #include <cmath>
+#include <string>
 using namespace std;
 
 void funkcja1();
-
+void funkcja2();
+void funkcja3();
+void funkcja4();
+void funkcja5();
+void funkcja6();
 int main()
 {
 	funkcja1();
 	funkcja2();
+	funkcja3();
+	funkcja4();
+	funkcja5();
+	funkcja6();
+	return 0;
 }
 
 void funkcja1() {
@@ -21,9 +31,68 @@ void funkcja1() {
 	cout << static_cast<double>(a / b) << endl;
 }
 void funkcja2() {
-	double a = 3.99;
+	//double a = 3.99;
+	double a = -3.99;
 
 	int konwersja = (int)a;
 	cout << konwersja << endl;
-	cout << static_cast<int>(a);
+	cout << static_cast<int>(a)<<endl;
  }
+// program wyswietli 3, ucina liczby po przecinku, a nie zaokragla. 
+// w przypadku liczby ujemnej -3.99, konwersja do int da wynik -3, 
+// poniewa¿ konwersja do typu ca³kowitego w C++ zawsze obcina czêœæ dziesiêtn¹, niezale¿nie od znaku liczby.
+
+void funkcja3() {
+	char a = 'A';
+	int konwersja = (int)a;
+	cout << konwersja << endl;
+	int b = 66;
+	char konwersja2 = (char)b;
+	cout << konwersja2 << endl;
+}
+//po konwersji a na typ int wyswietla 65
+//po konwersji 66 na typ chat wyswietla B
+
+void funkcja4() {
+	int a;
+	int b;
+
+	cout << "podaj liczby a i b" << endl;
+	cin >> a >> b;
+
+	//int srednia = (a + b) / 2;
+	//cout << srednia << endl;
+
+	cout << static_cast<double>(a + b) / 2 << endl;
+
+
+}
+
+void funkcja5() {
+	int wykonane;
+	int calkowite;
+
+	cout << "podaj liczbe elementow do wykonania" << endl;
+	cin >> wykonane;
+
+	cout << "podaj liczbe elemetow calkowita" << endl;
+	cin >> calkowite;
+
+	if (calkowite == 0) {
+		cout << "nie dziel przez zero";
+	}
+	else {
+		double procent = (static_cast<double>(wykonane) / calkowite) * 100;
+		cout << "Procent wykonanego zadania " << procent << "%" << endl;
+	}
+
+}
+
+void funkcja6() {
+	cin.ignore();
+	string tekst;
+	cout << "podaj swoj tekst:";
+	getline(cin, tekst);
+	cout << "liczba znakow: " << tekst.length() << endl;
+
+}
