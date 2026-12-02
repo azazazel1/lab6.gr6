@@ -3,6 +3,7 @@
 #include <iostream>
 #include <cmath>
 #include <string>
+#include <limits>
 using namespace std;
 
 void funkcja1();
@@ -11,6 +12,7 @@ void funkcja3();
 void funkcja4();
 void funkcja5();
 void funkcja6();
+void funkcja7();
 int main()
 {
 	funkcja1();
@@ -19,6 +21,7 @@ int main()
 	funkcja4();
 	funkcja5();
 	funkcja6();
+	funkcja7();
 	return 0;
 }
 
@@ -89,10 +92,22 @@ void funkcja5() {
 }
 
 void funkcja6() {
-	cin.ignore();
+	cin.ignore(); //czyszczenie bufora
 	string tekst;
 	cout << "podaj swoj tekst:";
 	getline(cin, tekst);
 	cout << "liczba znakow: " << tekst.length() << endl;
 
+}
+void funkcja7() {
+	cin.ignore(numeric_limits<streamsize>::max(), '\n'); //jakies ulepszone czysczenie bufora (ukradlem to z internetu)
+	int a;
+	int b;
+	string tekst;
+	cout << "podaj swoj tekst:" << endl;
+	getline(cin, tekst);
+	cout << "podaj dwie liczby" << endl;
+	cin >> a >> b;
+	string tekst2 = tekst.substr(a, b);
+	cout << tekst2 << endl;
 }
